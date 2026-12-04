@@ -34,14 +34,16 @@ jobs:
           PY
       - run: npm install
         working-directory: desk
-      - run: npx electron-builder --win portable --publish never
+      - run: npx electron-builder --win --publish never
         working-directory: desk
       - uses: actions/upload-artifact@v4
         with:
           name: AniManxwa-Windows
           path: desk/dist/*.exe
-      - name: Release yaratish
+      - name: Release yangilash (doimiy havola)
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "win-${{ github.run_number }}" desk/dist/*.exe --title "AniManxwa Windows ${{ github.run_number }}" --notes "Windows (kompyuter) versiyasi"
+        run: |
+          gh release delete windows --yes --cleanup-tag || true
+          gh release create windows desk/dist/AniManxwa-Setup.exe desk/dist/AniManxwa-Portable.exe --latest=false --title "AniManxwa Windows" --notes "Windows: AniManxwa-Setup.exe - o'rnatiladigan (tavsiya), AniManxwa-Portable.exe - o'rnatishsiz. Build #${{ github.run_number }}"
