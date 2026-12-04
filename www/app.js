@@ -19,7 +19,7 @@ let SYNC=false;const PGC={};
 async function api(p,o={}){const h={"Content-Type":"application/json"};if(S.tok)h.Authorization="Bearer "+S.tok;if(S.gt)h["X-Auth"]=S.gt;let r;
 try{r=await fetch(SRV+p,{method:o.method||"GET",headers:h,body:o.body?JSON.stringify(o.body):undefined})}catch(e){throw Error("Internet yoki server ishlamayapti")}
 const j=await r.json().catch(()=>({}));if(r.status==401&&S.tok){S.tok="";S.ok=0;S.lvl=0;save();render();throw Error("Sessiya tugadi, qayta kiring")}if(!r.ok){const e=Error(j.error||"Xato "+r.status);e.need=j.need;e.until=j.until;throw e}return j}
-const loadBaza=async()=>{S.baza=(await api("/api/admin/baza")).list;save()};
+const loadBaza=async()=>{const j=await api("/api/admin/baza");S.baza=j.list;S.r2=!!j.r2;save()};
 async function sync(){if(!SRV)return;SYNC=true;try{S.manga=await api("/api/manga");ageFilter();save();api("/api/genres").then(j=>{S.gl=j.list||[];save()}).catch(()=>{})}catch(e){}SYNC=false;render();pushDev();pollN();ads().then(()=>{if(TAB=="home"&&!ST.length)render()});me()}
 const adminOn=()=>S.ok&&S.admins.includes(S.uid);
 const need=()=>{if(adminOn())return true;S.ok=0;S.lvl=0;S.tok="";save();closeOv();render();toast("Admin sessiyasi tugadi");return false};
@@ -135,11 +135,13 @@ ${fl("Teglar (vergul bilan, ixtiyoriy)",`<input class="in" id="f_tags" placehold
 ${fl("Muqova rasmi (7:10)",`<label class="bt2">Rasm tanlash<input type="file" accept="image/*" id="f_cover" hidden></label><br><img id="cp" class="pv" src="${CV}" ${CV?"":"hidden"}>`)}
 <button class="btn" data-a="msave">${m?"Saqlash":"Manga qo'shish"}</button></div>`)}
 act.msave=async()=>{if(!need())return;const g=i=>$("#f_"+i).value.trim(),id=$("#mf").dataset.id;if(!g("title"))return toast("Nomini yozing");
-let cv=CV;if(cv.startsWith("data:image/jpeg")&&S.baza.length){try{cv=await up(await(await fetch(cv)).blob())}catch(e){toast("Muqova bazaga yuklanmadi: "+e.message)}}
+let cv=CV;if(cv.startsWith("data:image/jpeg")&&(S.baza.length||S.r2)){try{cv=await up(await(await fetch(cv)).blob())}catch(e){toast("Muqova bazaga yuklanmadi: "+e.message)}}
 const d={title:g("title"),desc:g("desc"),author:g("author"),studio:g("studio"),year:+g("year")||0,type:FV.type,status:FV.status,pay:FV.pay,age:+FV.age||0,vols:+g("vols")||0,seasons:+g("seasons")||0,genres:G,tags:g("tags").split(",").map(s=>s.trim()).filter(Boolean),cover:cv||art(g("title"),3)};
 if(SRV){try{await api(id?"/api/admin/manga/"+id:"/api/admin/manga",{method:id?"PUT":"POST",body:d});await sync()}catch(e){return toast("Xato: "+e.message)}}else if(id)Object.assign(S.manga.find(m=>m.id==id),d);else S.manga.push({id:Math.max(0,...S.manga.map(m=>m.id))+1,reads:0,chapters:[],...d});
 save();doneBack();render();toast("Saqlandi")};
-async function up(b,rt){let err;for(const z of S.baza){try{const f=new FormData();f.append("file",b);f.append("upload_preset",z.preset);const j=await(await fetch(`https://api.cloudinary.com/v1_1/${z.cloud}/${rt||"image"}/upload`,{method:"POST",body:f})).json();if(j.secure_url)return j.secure_url;err=j.error&&j.error.message}catch(e){err=e.message}}throw Error(err||"Baza qo'shilmagan (Admin paneli → Baza)")}
+async function up(b,rt){if(S.r2===undefined&&SRV&&S.tok){try{await loadBaza()}catch(e){}}
+if(S.r2){const r=await fetch(SRV+"/api/admin/up",{method:"POST",headers:{Authorization:"Bearer "+S.tok,"Content-Type":b.type||"application/octet-stream"},body:b}),j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||"Yuklash xatosi "+r.status);return j.url}
+let err;for(const z of S.baza){try{const f=new FormData();f.append("file",b);f.append("upload_preset",z.preset);const j=await(await fetch(`https://api.cloudinary.com/v1_1/${z.cloud}/${rt||"image"}/upload`,{method:"POST",body:f})).json();if(j.secure_url)return j.secure_url;err=j.error&&j.error.message}catch(e){err=e.message}}throw Error(err||"Baza qo'shilmagan (Admin paneli → Baza)")}
 act.cpick=()=>{if(!need())return;ov(`<h3>Qaysi mangaga BOB qo'shiladi?</h3>${S.manga.map(m=>`<div class="row" data-a="cform" data-id="${m.id}"><img src="${m.cover}" class="th"><b style="flex:1">${E(m.title)}</b>›</div>`).join("")}`)};
 act.cform=d=>{CM=S.manga.find(x=>x.id==d.id);PG=[];ov(`<div class="row"><img src="${CM.cover}" class="th"><b style="flex:1">${E(CM.title)}</b></div><div class="t3">${fl("Fasl",`<input class="in" id="c_s" type="number" min="0" placeholder="ixtiyoriy">`)}${fl("Jild",`<input class="in" id="c_v" type="number" min="0" placeholder="ixtiyoriy">`)}${fl("BOB *",`<input class="in" id="c_n" type="number" min="0" step="any" placeholder="Masalan: 1">`)}</div>${fl("Sarlavha (ixtiyoriy)",`<input class="in" id="c_t" placeholder="Masalan: Uyg'onish">`)}${fl("Sahifalar",`<label class="bt2">PDF yoki JPG / PNG / WEBP tanlash<input type="file" id="c_f" multiple accept=".pdf,image/png,image/jpeg,image/webp" hidden></label>`)}<div id="pl"></div><p id="cs" class="mu"></p><button class="btn" data-a="csave">Bobni qo'shish</button>`)};
 function plist(){$("#pl").innerHTML=PG.map((b,i)=>`<div class="row"><img class="th" loading="lazy" decoding="async" src="${URL.createObjectURL(b)}"><b style="flex:1">${i+1}-bo'lak <span class="mu">${Math.round(b.size/1024)} KB</span></b><span><button data-a="pm" data-i="${i}" data-d="-1">↑</button><button data-a="pm" data-i="${i}" data-d="1">↓</button><button data-a="px" data-i="${i}">✕</button></span></div>`).join("");$("#cs").textContent=PG.length?`${PG.length} ta bo'lak · jami ${(PG.reduce((a,b)=>a+b.size,0)/1048576).toFixed(1)} MB`:""}
@@ -357,7 +359,7 @@ if(S.ok&&!adminOn()){S.ok=0;S.lvl=0;save()}
 setInterval(()=>{if(S.ok&&!adminOn()){S.ok=0;S.lvl=0;save();if(!ST.length)render()}},6e4);
 setInterval(()=>{const c=$("#car");if(!c||!c.children.length||c.matches(":active"))return;const k=[...c.children],i=Math.max(0,k.findIndex(x=>x.classList.contains("on"))),n=k[(i+1)%k.length];c.scrollTo({left:n.offsetLeft+n.offsetWidth/2-c.clientWidth/2,behavior:"smooth"})},3800);
 /* ---- Google orqali kirish va yosh chegarasi ---- */
-const SITE0="https://xcoderuzb.github.io/AniManxwa-site";let AGO=null;
+const SITE0="https://zerion.uz";let AGO=null;
 const ageOf=bd=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(bd||"");if(!m)return null;const n=new Date();let a=n.getFullYear()-+m[1];if(n.getMonth()+1<+m[2]||(n.getMonth()+1==+m[2]&&n.getDate()<+m[3]))a--;return a>=0&&a<130?a:null};
 const age=()=>adminOn()?99:ageOf(S.bd);
 const ageFilter=()=>{if(!Array.isArray(S.manga)||!SRV)return;if(!(age()>=18))S.manga=S.manga.filter(m=>!((+m.age||0)>=18))}; // 18+ asarlar 18 yoshga to'lmaganlar va kirmaganlarga ko'rinmaydi
@@ -405,4 +407,4 @@ document.addEventListener("scroll",e=>{if(e.target&&e.target.id=="car")carFx()},
 async function gsync(){if(!S.gt||!SRV||GIN)return;GIN=1;try{const r=await api("/api/auth/data",{method:"PUT",body:{saved:S.saved,savT:S.savT||0,read:S.read,rc:S.rc||{}}});
 if((r.savT||0)>(S.savT||0)){S.saved=r.saved||{};S.savT=r.savT}S.read=r.read||S.read;S.rc=r.rc||S.rc;SJ=JSON.stringify(S.saved);localStorage.ax=JSON.stringify(S);if(TAB=="saved"||TAB=="home"||TAB=="prof")render()}catch(e){}GIN=0}
 
-ageFilter();render();sync();gme().then(gsync);chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden){sync();chk()}});setInterval(()=>{if(!document.hidden)pollN()},12e4);setTimeout(initPush,3300);
+ageFilter();render();sync();gme().then(gsync);if(adminOn()&&SRV)loadBaza().catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden){sync();chk()}});setInterval(()=>{if(!document.hidden)pollN()},12e4);setTimeout(initPush,3300);
