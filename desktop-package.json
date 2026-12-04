@@ -1,5 +1,53 @@
-{"name":"animanxwa-desktop","version":"1.0.0","description":"AniManxwa","author":"AniManxwa","main":"main.js",
- "scripts":{"start":"electron ."},
- "build":{"appId":"com.animanxwa.desktop","productName":"AniManxwa","files":["main.js","preload.js","www/**/*","build/icon.ico"],
-  "win":{"target":"portable","icon":"build/icon.ico"},"portable":{"artifactName":"AniManxwa-${version}.exe"}},
- "devDependencies":{"electron":"^33.0.0","electron-builder":"^25.0.0"}}
+{
+ "name": "animanxwa-desktop",
+ "version": "1.0.0",
+ "description": "AniManxwa",
+ "author": "AniManxwa",
+ "main": "main.js",
+ "scripts": {
+  "start": "electron ."
+ },
+ "build": {
+  "appId": "com.animanxwa.desktop",
+  "productName": "AniManxwa",
+  "files": [
+   "main.js",
+   "preload.js",
+   "www/**/*",
+   "build/icon.ico"
+  ],
+  "win": {
+   "target": [
+    "nsis",
+    "portable"
+   ],
+   "icon": "build/icon.ico"
+  },
+  "portable": {
+   "artifactName": "AniManxwa-Portable.exe"
+  },
+  "protocols": [
+   {
+    "name": "AniManxwa",
+    "schemes": [
+     "animanxwa"
+    ]
+   }
+  ],
+  "nsis": {
+   "oneClick": false,
+   "perMachine": false,
+   "allowToChangeInstallationDirectory": true,
+   "createDesktopShortcut": true,
+   "createStartMenuShortcut": true,
+   "shortcutName": "AniManxwa",
+   "artifactName": "AniManxwa-Setup.exe",
+   "installerIcon": "build/icon.ico",
+   "uninstallerIcon": "build/icon.ico"
+  }
+ },
+ "devDependencies": {
+  "electron": "^33.0.0",
+  "electron-builder": "^25.0.0"
+ }
+}

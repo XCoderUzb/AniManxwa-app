@@ -6,7 +6,7 @@ const openLink = u => { if (win && isLink(u)) win.webContents.executeJavaScript(
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on("second-instance", (e, argv) => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } openLink(argv.find(isLink)); });
-  app.setAsDefaultProtocolClient("animanxwa");
+  if (!process.env.PORTABLE_EXECUTABLE_FILE) app.setAsDefaultProtocolClient("animanxwa"); // faqat o'rnatilgan versiyada
   app.whenReady().then(() => {
     Menu.setApplicationMenu(null);
     win = new BrowserWindow({ width: 1280, height: 820, minWidth: 900, minHeight: 600, backgroundColor: "#0b0b0c", title: "AniManxwa",
