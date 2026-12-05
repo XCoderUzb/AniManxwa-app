@@ -71,6 +71,9 @@ for f in glob.glob('android/app/src/main/assets/public/app.js'):
     a = open(f, encoding='utf-8').read().replace('__API__', api)
     if api: a = re.sub(r'H1="[0-9a-f]{64}",H2="[0-9a-f]{64}"', 'H1="",H2=""', a)
     open(f, 'w', encoding='utf-8').write(a)
+import time
+for f in glob.glob('android/app/src/main/assets/public/index.html'):
+    open(f, 'w', encoding='utf-8').write(open(f, encoding='utf-8').read().replace('__OTAV__', str(int(time.time()))))
 print('Server manzili:', api or "(bosh: lokal rejim)")
 
 # screenshot himoyasini (FLAG_SECURE) JS dan yoqish/o'chirish uchun kichik plagin
