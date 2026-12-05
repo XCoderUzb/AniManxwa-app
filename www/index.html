@@ -5,4 +5,42 @@
 <link rel="stylesheet" href="style.css"></head>
 <body><main id="v"></main><nav id="nav"></nav><div id="o" hidden></div><div id="ts"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="app.js"></script></body></html>
+<script>
+/* OTA: ilova ichidagi app.js/style.css o'rniga serverdagi yangisini (agar bo'lsa) ishlatadi; APK qayta o'rnatish shart emas */
+(function(){
+var OTA="https://xcoderuzb.github.io/AniManxwa-app/",BV=+"__OTAV__"||0,NEED=1,d=document;
+function std(){var s=d.createElement("script");s.src="app.js";d.body.appendChild(s)}
+if(!window.indexedDB)return std();
+var rq;try{rq=indexedDB.open("axota",1)}catch(e){return std()}
+rq.onupgradeneeded=function(){rq.result.createObjectStore("f")};
+rq.onerror=function(){std()};
+rq.onsuccess=function(){var db=rq.result;
+ function g(k,cb){try{var t=db.transaction("f").objectStore("f").get(k);t.onsuccess=function(){cb(t.result)};t.onerror=function(){cb()}}catch(e){cb()}}
+ function p(k,v){try{db.transaction("f","readwrite").objectStore("f").put(v,k)}catch(e){}}
+ function clr(){try{db.transaction("f","readwrite").objectStore("f").clear()}catch(e){}}
+ function sha(t,cb){try{crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){cb([].map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join(""))},function(){cb()})}catch(e){cb()}}
+ function check(cur){
+  fetch(OTA+"manifest.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(mf){
+   if(!mf||!(mf.v>Math.max(BV,cur?cur.v:0))||mf.need>NEED)return;
+   try{if(mf.v<=(+localStorage.axbad||0))return}catch(e){} /* ishlamagan versiya qayta yuklanmaydi */
+   var names=Object.keys(mf.files),h=(cur&&cur.h)||{},todo=names.filter(function(n){return h[n]!==mf.files[n].h}),got={},left=todo.length;
+   function done(){var nh={};names.forEach(function(n){nh[n]=mf.files[n].h});todo.forEach(function(n){p(n,got[n])});p("m",{v:mf.v,need:mf.need,h:nh,fails:0});try{toast("Yangi versiya yuklab olindi. Ilovani qayta oching.")}catch(e){}}
+   if(!left)return done();
+   todo.forEach(function(n){ /* faqat o'zgargan fayllar yuklanadi */
+    fetch(OTA+n+"?v="+mf.v,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+     sha(t,function(x){if(x&&x!==mf.files[n].h)return;got[n]=t;if(!--left)done()})})})
+  }).catch(function(){})}
+ g("m",function(m){
+  if(m&&m.v>BV&&m.need<=NEED&&(m.fails||0)<3){
+   g("app.js",function(js){g("style.css",function(css){
+    if(!js||!css){clr();std();return}
+    m.fails=(m.fails||0)+1;p("m",m); /* ishga tushmasa 3 martadan keyin o'zi eski (ichki) versiyaga qaytadi */
+    window.__axok=function(){m.fails=0;p("m",m)};
+    var st=d.createElement("style");st.textContent=css;d.head.appendChild(st);
+    var s=d.createElement("script");s.text=js;d.body.appendChild(s);
+    setTimeout(function(){check(m)},5000)})});
+  }else{if(m){if((m.fails||0)>=3)try{localStorage.axbad=m.v}catch(e){}clr()}std();setTimeout(function(){check(null)},5000)}
+ });
+};
+})();
+</script></body></html>
