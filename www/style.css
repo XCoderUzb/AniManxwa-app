@@ -227,3 +227,8 @@ body{flex-direction:row-reverse}
 .cmb{flex:1;min-width:0}.cmb small{color:var(--mu)}.cmb p{margin:3px 0 0;word-break:break-word}
 .cmd{float:right;background:none;border:0;color:var(--mu)}
 .dp.cmsh{max-height:80vh;overflow-y:auto;width:min(92vw,520px)}
+
+.vipb{font-style:normal;font-size:10px;font-weight:800;color:#ffd24a;border:1px solid rgba(255,210,74,.35);border-radius:5px;padding:0 4px;margin-left:4px}
+.onl2{margin:8px 0;color:#7ee2a8;font-size:13px}
+.onl2 .od{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ecc71;margin-right:6px;animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.3}}
