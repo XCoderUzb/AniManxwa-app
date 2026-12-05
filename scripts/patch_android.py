@@ -73,7 +73,9 @@ for f in glob.glob('android/app/src/main/assets/public/app.js'):
     open(f, 'w', encoding='utf-8').write(a)
 import time
 for f in glob.glob('android/app/src/main/assets/public/index.html'):
-    open(f, 'w', encoding='utf-8').write(open(f, encoding='utf-8').read().replace('__OTAV__', str(int(time.time()))))
+    h = open(f, encoding='utf-8').read()  # avval o'qiymiz, keyin yozamiz (aks holda fayl bo'sh bo'lib qoladi)
+    assert h.strip(), 'index.html bosh'
+    open(f, 'w', encoding='utf-8').write(h.replace('__OTAV__', str(int(time.time()))))
 print('Server manzili:', api or "(bosh: lokal rejim)")
 
 # screenshot himoyasini (FLAG_SECURE) JS dan yoqish/o'chirish uchun kichik plagin
