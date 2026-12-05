@@ -28,6 +28,9 @@ jobs:
           a = open(p, encoding='utf-8').read().replace('__API__', api)
           if api: a = re.sub(r'H1="[0-9a-f]{64}",H2="[0-9a-f]{64}"', 'H1="",H2=""', a)
           open(p, 'w', encoding='utf-8').write(a)
+          import time
+          q = 'desk/www/index.html'
+          open(q, 'w', encoding='utf-8').write(open(q, encoding='utf-8').read().replace('__OTAV__', str(int(time.time()))))
           z = zipfile.ZipFile('icons.zip')
           im = Image.open(io.BytesIO(z.read('mipmap-xxxhdpi/ic_launcher.png'))).convert('RGBA').resize((256, 256))
           im.save('desk/build/icon.ico', sizes=[(256,256),(128,128),(64,64),(48,48),(32,32),(16,16)])

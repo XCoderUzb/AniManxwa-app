@@ -1,0 +1,26 @@
+name: "OTA yangilanish"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["www/**", "app.js", "style.css", "scripts/make_ota.py", "api.txt"]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  ota:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/make_ota.py
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: ota }
+      - id: dep
+        uses: actions/deploy-pages@v4
