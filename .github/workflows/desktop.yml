@@ -30,7 +30,9 @@ jobs:
           open(p, 'w', encoding='utf-8').write(a)
           import time
           q = 'desk/www/index.html'
-          open(q, 'w', encoding='utf-8').write(open(q, encoding='utf-8').read().replace('__OTAV__', str(int(time.time()))))
+          h = open(q, encoding='utf-8').read()
+          assert h.strip(), 'index.html bosh'
+          open(q, 'w', encoding='utf-8').write(h.replace('__OTAV__', str(int(time.time()))))
           z = zipfile.ZipFile('icons.zip')
           im = Image.open(io.BytesIO(z.read('mipmap-xxxhdpi/ic_launcher.png'))).convert('RGBA').resize((256, 256))
           im.save('desk/build/icon.ico', sizes=[(256,256),(128,128),(64,64),(48,48),(32,32),(16,16)])
