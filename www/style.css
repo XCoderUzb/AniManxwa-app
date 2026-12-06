@@ -232,3 +232,5 @@ body{flex-direction:row-reverse}
 .onl2{margin:8px 0;color:#7ee2a8;font-size:13px}
 .onl2 .od{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ecc71;margin-right:6px;animation:pl 1.4s infinite}
 @keyframes pl{50%{opacity:.3}}
+
+[hidden]{display:none!important}
