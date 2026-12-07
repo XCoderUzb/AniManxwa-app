@@ -234,3 +234,43 @@ body{flex-direction:row-reverse}
 @keyframes pl{50%{opacity:.3}}
 
 [hidden]{display:none!important}
+
+/* ===== Reels (yangi) ===== */
+.rtop{position:absolute;left:12px;top:12px;z-index:3;display:flex;gap:8px}.rtop .radd{position:static}
+.rsk{position:absolute;inset:0;background:linear-gradient(110deg,#0c0c0e 30%,#1b1b20 50%,#0c0c0e 70%);background-size:200% 100%;animation:shm 1.3s infinite linear}
+.rside button i{font-style:normal;font-size:22px;line-height:1;transition:transform .15s}.rside button:active i{transform:scale(.8)}
+.rside button.on i{color:var(--rd);animation:pop .45s}
+.rside small{font-size:10px;margin-top:2px;opacity:.9}
+.rbot{position:absolute;left:0;right:78px;bottom:0;z-index:2;padding:40px 14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;flex-direction:column;gap:8px;align-items:flex-start;pointer-events:none}
+.rbot .rinfo{position:static;background:none;padding:0;right:auto}
+.rrd2{pointer-events:auto;position:relative;width:132px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:rgba(30,30,36,.7);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);display:flex;align-items:flex-end;transition:transform .15s,background .2s}
+.rrd2:active{transform:scale(.96)}.rrd2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.rrd2 span{position:relative;width:100%;padding:6px 10px;font:700 12px system-ui;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.hpop{position:absolute;left:50%;top:45%;z-index:4;font-style:normal;font-size:96px;color:var(--rd);transform:translate(-50%,-50%);pointer-events:none;animation:hp .8s ease-out forwards;text-shadow:0 6px 24px rgba(0,0,0,.5)}
+@keyframes hp{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}25%{transform:translate(-50%,-50%) scale(1.25);opacity:1}60%{transform:translate(-50%,-55%) scale(1)}100%{transform:translate(-50%,-90%) scale(1);opacity:0}}
+.rpv{width:100%;max-height:260px;border-radius:12px;background:#000;margin:6px 0}
+.rpb{height:6px;border-radius:99px;background:#26262b;overflow:hidden;margin:8px 0}.rpb i{display:block;height:100%;width:0;background:var(--rd);transition:width .2s}
+.rpq{padding:12px 0;border-top:1px solid #26262b}.rpq video{width:100%;max-height:300px;border-radius:12px;background:#000;display:block;margin-bottom:6px}
+/* ===== animatsiyalar ===== */
+@keyframes shm{to{background-position:-200% 0}}
+@keyframes bnc{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}70%{transform:translateY(1px)}}
+@keyframes slr{from{opacity:0;transform:translateX(-14px)}}
+.sk{aspect-ratio:768/1097;border-radius:10px;background:linear-gradient(110deg,#141417 30%,#212127 50%,#141417 70%);background-size:200% 100%;animation:shm 1.3s infinite linear}
+.skg{margin-top:12px}
+#v.fd>*{animation:in .42s cubic-bezier(.2,.8,.2,1) both}
+#v.fd>*:nth-child(2){animation-delay:.05s}#v.fd>*:nth-child(3){animation-delay:.1s}#v.fd>*:nth-child(4){animation-delay:.15s}#v.fd>*:nth-child(5){animation-delay:.2s}
+#v.fd .gr>*{animation:in .5s cubic-bezier(.2,.8,.2,1) both}
+#v.fd .gr>*:nth-child(1){animation-delay:.04s}#v.fd .gr>*:nth-child(2){animation-delay:.08s}#v.fd .gr>*:nth-child(3){animation-delay:.12s}#v.fd .gr>*:nth-child(4){animation-delay:.16s}#v.fd .gr>*:nth-child(5){animation-delay:.2s}#v.fd .gr>*:nth-child(6){animation-delay:.24s}#v.fd .gr>*:nth-child(n+7){animation-delay:.28s}
+#o:not([hidden]){animation:up .32s cubic-bezier(.2,.8,.2,1)}
+.dg .bd{animation:fd .2s}.dg .dp{animation:zin .28s cubic-bezier(.2,.8,.2,1)}
+.cr{animation:slr .35s cubic-bezier(.2,.8,.2,1) both}.cr:nth-child(2){animation-delay:.04s}.cr:nth-child(3){animation-delay:.08s}.cr:nth-child(4){animation-delay:.12s}.cr:nth-child(5){animation-delay:.16s}
+.cmi{animation:in .35s both}
+button,.btn,.bt2,.mbtn,.big,.chip{transition:transform .12s,filter .2s,background .2s,border-color .2s}
+button:active,.btn:active,.bt2:active,.big:active,.chip:active{transform:scale(.96)}
+.gr .p,.gr .card{transition:transform .2s,box-shadow .2s}.gr .p:active,.gr .card:active{transform:scale(.97)}
+@media(hover:hover){.gr .p:hover,.gr .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.45)}}
+#nav button.on i{animation:bnc .5s}
+#nav .plus{transition:transform .2s,box-shadow .2s}#nav .plus:active{transform:scale(.9) rotate(90deg)}
+.toast,#toast{animation:up .3s cubic-bezier(.2,.8,.2,1)}
+.heart.pop,.h.pop{animation:pop .45s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
