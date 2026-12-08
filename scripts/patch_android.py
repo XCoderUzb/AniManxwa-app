@@ -13,7 +13,7 @@ open(m, 'w', encoding='utf-8').write(s.replace('</activity>', f + '</activity>',
 j = glob.glob('android/app/src/main/java/**/MainActivity.java', recursive=True)[0]
 t = open(j, encoding='utf-8').read()
 t = re.sub(r'public class MainActivity extends BridgeActivity\s*\{\s*\}',
-  'public class MainActivity extends BridgeActivity {\n  @Override public void onCreate(android.os.Bundle b){ registerPlugin(ScreenGuardPlugin.class); super.onCreate(b); getWindow().setFlags(8192, 8192); }\n}', t)
+  'public class MainActivity extends BridgeActivity {\n  @Override public void onCreate(android.os.Bundle b){ registerPlugin(ScreenGuardPlugin.class); super.onCreate(b); getWindow().setFlags(8192, 8192); }\n  @Override public boolean dispatchKeyEvent(android.view.KeyEvent e){ if(e.getAction()==android.view.KeyEvent.ACTION_DOWN && e.getKeyCode()==android.view.KeyEvent.KEYCODE_VOLUME_UP){ try{ getBridge().triggerWindowJSEvent("axvolup"); }catch(Exception x){} } return super.dispatchKeyEvent(e); }\n}', t)
 open(j, 'w', encoding='utf-8').write(t)
 res = 'android/app/src/main/res'
 for z in ('icons.zip', 'scripts/icons.zip'):
