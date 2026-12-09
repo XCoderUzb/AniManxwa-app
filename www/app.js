@@ -18,7 +18,7 @@ let SJ=null,GT=0,GIN=0;const save=()=>{try{const j=JSON.stringify(S.saved);if(SJ
 let SYNC=false;const PGC={};
 async function api(p,o={}){const h={"Content-Type":"application/json"};if(S.tok)h.Authorization="Bearer "+S.tok;if(S.gt)h["X-Auth"]=S.gt;if(S.uid)h["X-Uid"]=S.uid;let r;
 try{r=await fetch(SRV+p,{method:o.method||"GET",headers:h,body:o.body?JSON.stringify(o.body):undefined})}catch(e){throw Error("Internet yoki server ishlamayapti")}
-const j=await r.json().catch(()=>({}));if(r.status==401&&S.tok){S.tok="";S.ok=0;S.lvl=0;save();render();throw Error("Sessiya tugadi, qayta kiring")}if(!r.ok){const e=Error(j.error||"Xato "+r.status);e.need=j.need;e.until=j.until;throw e}return j}
+const j=await r.json().catch(()=>({}));if(r.status==401&&S.tok){S.tok="";S.ok=0;S.lvl=0;save();render();throw Error("Sessiya tugadi, qayta kiring")}if(!r.ok){const e=Error(j.error||(r.status==404?"Serverda bu funksiya yo'q (404): Render'dagi server.js yangilanmagan bo'lishi mumkin":"Xato "+r.status));e.need=j.need;e.until=j.until;throw e}return j}
 const loadBaza=async()=>{const j=await api("/api/admin/baza");S.baza=j.list;S.r2=!!j.r2;save()};
 async function sync(){if(!SRV)return;SYNC=true;try{S.manga=await api("/api/manga");ageFilter();save();api("/api/genres").then(j=>{S.gl=j.list||[];save()}).catch(()=>{})}catch(e){}SYNC=false;render();pushDev();pollN();ads().then(()=>{if(TAB=="home"&&!ST.length)render()});me()}
 const adminOn=()=>S.ok&&S.admins.includes(S.uid);
