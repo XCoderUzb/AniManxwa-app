@@ -297,3 +297,16 @@ button:active,.btn:active,.bt2:active,.big:active,.chip:active{transform:scale(.
 /* internet holati */
 .net{position:fixed;left:0;right:0;top:0;z-index:99999;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;text-align:center;font:700 13px system-ui;color:#fff;transform:translateY(-110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .net.show{transform:none}.net.up{background:#16a34a}.net.down{background:#d41f33}
+
+/* tanga */
+.coinbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin:0 0 10px;border-radius:14px;background:linear-gradient(90deg,#2a2210,#1b1b20);border:1px solid rgba(255,210,74,.3);cursor:pointer;animation:in .4s both}
+.coinbar .cb1 b{color:#ffd24a;font-size:18px}.coinbar .cb2{color:#ffd24a;font-weight:700;font-size:13px}
+.wbox{text-align:center;padding:18px;border-radius:16px;background:linear-gradient(160deg,#2a2210,#17171a);border:1px solid rgba(255,210,74,.3);margin:8px 0 12px}
+.wbig{font:800 44px system-ui;color:#ffd24a}
+.btn:disabled{opacity:.45}
+.wshop{display:flex;flex-direction:column;gap:8px}.wshop button{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;border-radius:12px;background:var(--sf);border:1px solid #2a2a30;color:#fff;font:600 14px system-ui;text-align:left}
+.wshop button b{color:#ffd24a;white-space:nowrap}
+.chk{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--mu);font-size:13px}
+.trow{display:flex;gap:6px;align-items:center;margin:6px 0}.trow .tn{flex:2}.trow .tp,.trow .tc{flex:1}.trow button{flex:none}
+/* bob qatori: raqam va ma'lumot yonma-yon (orasi uzoq emas) */
+.crb{justify-content:flex-start!important;gap:14px!important}.crb .mu{margin-left:0}
