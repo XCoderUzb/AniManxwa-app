@@ -41,6 +41,16 @@ try:
 except Exception as e:
     print('keytool topilmadi', e)
 
+# Tanga eslatmalari: mahalliy bildirishnoma ("Tangani olish" tugmasi bilan), Firebase talab qilinmaydi
+subprocess.run(['npm', 'install', '@capacitor/local-notifications@^6.0.0'], check=True)
+subprocess.run(['npx', 'cap', 'sync', 'android'], check=True)
+os.makedirs(res + '/drawable', exist_ok=True)
+open(res + '/drawable/ic_stat_coin.xml', 'w').write('<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="#FFFFFFFF" android:pathData="M12,2A10,10 0 1,0 12,22A10,10 0 1,0 12,2ZM12,5A7,7 0 1,1 12,19A7,7 0 1,1 12,5Z"/><path android:fillColor="#FFFFFFFF" android:pathData="M11,8h2v8h-2z"/></vector>')
+mf0 = open(m, encoding='utf-8').read()
+if 'POST_NOTIFICATIONS' not in mf0:
+    mf0 = mf0.replace('<application', '<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <application', 1)
+    open(m, 'w', encoding='utf-8').write(mf0)
+
 # Push (FCM): faqat google-services.json bor bo'lsa yoqiladi (ilova yopiq bo'lganda ham bildirishnoma keladi)
 gs = next((p for p in ('google-services.json', 'scripts/google-services.json') if os.path.exists(p)), None)
 if gs:
