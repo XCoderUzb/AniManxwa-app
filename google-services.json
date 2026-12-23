@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "44363407322",
-    "project_id": "animanxwa-320a5",
-    "storage_bucket": "animanxwa-320a5.firebasestorage.app"
+    "project_number": "540334062807",
+    "project_id": "animanxwa-f3e81",
+    "storage_bucket": "animanxwa-f3e81.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:44363407322:android:aa77ebcfdbf5e2092b2ae3",
+        "mobilesdk_app_id": "1:540334062807:android:d1fb555252c8416aadc492",
         "android_client_info": {
           "package_name": "com.animanxwa.app"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDWrWl4WH24QA7HW2lNjhu1wBoDQ1GRV9Y"
+          "current_key": "AIzaSyDvKqM6k-XI2WJ5pKpq-MwEUF-YFkaFpiM"
         }
       ],
       "services": {
