@@ -11,7 +11,8 @@ const art=(t,i)=>"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://ww
 function seed(){return [["Qora Qilich","Manhwa","Obuna","Ongoing",980,["Harakat","Fantaziya"]],["Oy Soyasi","Manga","Bepul","Tugallangan",760,["Drama","Sirli"]],["Yurak Sadosi","Manhua","Obuna","Ongoing",640,["Ramantika"]],["Shahar Qorovuli","Manhwa","Bepul","Ongoing",520,["Harakat","Sport"]],["Sirli Orol","Novella","Bepul","Tugallangan",410,["Sarguzasht"]],["Kechki Maktab","Manga","Obuna","Ongoing",300,["Komedia","Hayotdan parcha"]]]
 .map((a,i)=>({id:i+1,title:a[0],type:a[1],pay:a[2],status:a[3],reads:a[4],genres:a[5],desc:"Namuna ma'lumot. Admin paneldan tahrirlang yoki o'chiring.",author:"-",studio:"-",year:2024,vols:0,seasons:0,tags:[],cover:art(a[0],i+1),
 chapters:[1,2,3].map(n=>({id:n,vol:0,season:0,num:n,title:"",at:i%2?0:Date.now(),pages:[art(a[0]+" - "+n+"-bob",i+n),art(a[0]+" - "+n+"-bob (2)",i+n+3)]}))}))}
-const API=window.ANIMANXWA_API||"__API__",SRV=API.startsWith("http")?API.replace(/\/+$/,""):"";
+const API=window.ANIMANXWA_API||localStorage.getItem("ax_api")||"__API__",SRV=API.startsWith("http")?API.replace(/\/+$/,""):"";
+if(!window.ANIMANXWA_API){const loadCentral=()=>{const s=document.createElement("script");s.src="https://server.zerion.uz/api.js?t="+Date.now();s.onload=()=>{const next=window.ANIMANXWA_API;if(next){try{localStorage.setItem("ax_api",next)}catch(e){}if(next!==API)location.reload()}};s.onerror=()=>setTimeout(loadCentral,600000);document.head.appendChild(s)};loadCentral()}
 let S=JSON.parse(localStorage.ax||"null")||{uid:rid(),name:"Foydalanuvchi",avatar:"",saved:{},read:[],admins:[],baza:[],manga:SRV?[]:seed(),bal:0,ok:0,lvl:0};
 let TAB="home",Q="",TY="",GN="",ST=[],G=[],CV="",AV="",PG=[],CM=null;
 let SJ=null,GT=0,GIN=0;const save=()=>{try{const j=JSON.stringify(S.saved);if(SJ!==null&&j!==SJ)S.savT=Date.now();SJ=j}catch(e){}localStorage.ax=JSON.stringify(S);if(S.gt&&SRV&&!GIN){clearTimeout(GT);GT=setTimeout(()=>gsync(),6000)}};
