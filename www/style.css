@@ -317,3 +317,34 @@ button:active,.btn:active,.bt2:active,.big:active,.chip:active{transform:scale(.
 .cr2>span{display:flex;gap:6px;margin-left:8px}.cr2 button,.cbn{background:#26262d;border:0;border-radius:8px;padding:7px 11px;color:#fff;font-size:15px}
 .navav{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid var(--rd);display:block;margin:0 auto}
 .wbox2{margin:10px 0;padding:12px;border-radius:12px;background:#17171a;border:1px solid rgba(255,210,74,.25);line-height:1.5}
+
+/* ===== Fasl va bayram bezaklari ===== */
+body{background:transparent}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+body.ustki #fx{z-index:6;opacity:.45}
+body.oqish #fx{display:none}
+#bz{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:40px;pointer-events:none;z-index:7;overflow:hidden}
+#bz .ip{display:flex;justify-content:space-between;border-top:2px solid #2f5d3a;padding:0 6px}
+/* fonarchalar */
+#bz i{flex:none;width:8px;height:11px;margin-top:3px;border-radius:40% 40% 50% 50%;background:var(--c);border-top:3px solid #b8933f;box-shadow:0 0 8px 2px var(--c);animation:yalt 2.4s var(--d) ease-in-out infinite}
+#bz i:nth-child(4n+1){--c:#ffc85a}#bz i:nth-child(4n+2){--c:#ff4b55}#bz i:nth-child(4n+3){--c:#ffe9b8}#bz i:nth-child(4n){--c:#4fd08a}
+@keyframes yalt{50%{opacity:.4;box-shadow:0 0 3px 0 var(--c)}}
+[data-fasl=qish] #bz i{--c:#bfe0ff!important}
+[data-fasl=bahor] #bz i{--c:#ff9fc2!important;border-radius:50%;border-top-color:#6bbf59}
+[data-fasl=yoz] #bz i{--c:#ffd84a!important;border-radius:50%}
+[data-fasl=kuz] #bz i{--c:#ee8a2e!important;border-radius:80% 0}
+/* bayram: archa shoxi, bantlar va yozuv */
+.bayram #bz .ip{border-top:6px ridge #2f6b3f}
+#bz b{position:absolute;top:20px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 12px/18px Georgia,serif;color:#ffe3a1;text-shadow:0 0 8px #ffb02e,0 1px 2px #000}
+#bz .bant{position:absolute;top:14px;font-size:18px}#bz .l{left:4px}#bz .r{right:4px}
+#v{padding-top:calc(24px + env(safe-area-inset-top,0px))}
+.bayram #v{padding-top:calc(44px + env(safe-area-inset-top,0px))}
+#v.rls{padding-top:0}
+.ob{padding-top:22px}
+.bayram .ob{padding-top:42px}
+.rdc .rb{padding-top:22px}
+body.oqish #bz{height:22px}
+body.oqish #bz b,body.oqish #bz .bant{display:none}
+body.oqish #bz .ip{border-top:1px solid #444}
+body.oqish #bz i{transform:scale(.8);transform-origin:top}
+@media (prefers-reduced-motion:reduce){#bz i{animation:none}#fx{display:none}}

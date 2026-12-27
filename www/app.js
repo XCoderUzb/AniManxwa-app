@@ -571,3 +571,61 @@ if(LN)try{LN.addListener("localNotificationActionPerformed",async()=>{TAB="home"
 ageFilter();$("#v").classList.add("fd");render();sync();gme().then(gsync).then(wallet);if(adminOn()&&SRV)loadBaza().catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden){sync();chk()}});setInterval(()=>{if(!document.hidden)pollN()},12e4);setTimeout(initPush,3300);
 
 try{window.__axok&&window.__axok()}catch(e){} // yangilanish (OTA) muvaffaqiyatli ishga tushganini bildiradi
+
+/* ===== Fasl va bayram bezaklari ===== */
+(()=>{
+/* Bayram qo'shish: {from:[oy,kun],to:[oy,kun],mavzu:"yil"|"qish"|"bahor"|"yoz"|"kuz",yozuv:"matn"} */
+const BAYRAM=[
+ {from:[12,20],to:[1,10],mavzu:"yil",yozuv:"Yangi yil muborak"},
+];
+/* sinov uchun: localStorage.ax_sana="2027-03-01" */
+function bugun(){let t;try{t=localStorage.ax_sana}catch(e){}return t?new Date(t+"T12:00"):new Date()}
+function fasl(d){
+ const k=(d.getMonth()+1)*100+d.getDate();
+ for(const b of BAYRAM){const a=b.from[0]*100+b.from[1],z=b.to[0]*100+b.to[1];if(a<=z?k>=a&&k<=z:k>=a||k<=z)return b}
+ return{mavzu:k>=1201||k<220?"qish":k<601?"bahor":k<901?"yoz":"kuz"};
+}
+/* zarra: rang, soni, yo'nalish (1 pastga, -1 tepaga), tezlik, o'lcham */
+const Z={yil:[["#fff","#ffe7b0"],55,1,.7,2.6],qish:[["#fff","#dcecff"],35,1,.45,2.4],bahor:[["#ffb7d0","#ffd9e6"],22,1,.55,4],yoz:[["#ffe27a","#c8ff8a"],18,-1,.25,2],kuz:[["#e8872b","#c9471f","#d9a521"],18,1,.6,5]};
+const el=(tag,id)=>{const e=document.createElement(tag);e.id=id;e.setAttribute("aria-hidden","true");document.body.appendChild(e);return e};
+const cv=el("canvas","fx"),top=el("div","bz"),cx=cv.getContext("2d"),ov=document.getElementById("o");
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let nom="",cfg,P=[],W=0,H=0,oqish=false,oldin=0;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+function yangi(y){return{x:Math.random()*W,y:y??Math.random()*H,r:cfg[4]*(.5+Math.random()*.7),s:cfg[3]*(.6+Math.random()*.8),f:Math.random()*6.3,c:cfg[0][Math.random()*cfg[0].length|0]}}
+function bezak(){
+ const d=bugun(),b=fasl(d),key=b.mavzu+(b.yozuv||"");
+ if(key===nom)return;nom=key;cfg=Z[b.mavzu];P=Array.from({length:cfg[1]},()=>yangi());
+ document.body.dataset.fasl=b.mavzu;
+ let h="";const n=Math.ceil(Math.max(innerWidth,screen.width)/34);
+ for(let i=0;i<n;i++)h+=`<i style="--d:${(i*.37)%2.4}s"></i>`;
+ const yil=d.getMonth()==11?d.getFullYear()+1:d.getFullYear();
+ top.innerHTML=`<div class="ip">${h}</div>`+(b.yozuv?`<span class="bant l">🎀</span><span class="bant r">🎀</span><b>${b.yozuv}${b.mavzu=="yil"?" "+yil:""}</b>`:"");
+ document.body.classList.toggle("bayram",!!b.yozuv);
+}
+function chiz(t){
+ requestAnimationFrame(chiz);
+ if(oqish||calm||t-oldin<32)return;
+ const k=Math.min((t-oldin)/16.7,3);oldin=t;cx.clearRect(0,0,W,H);
+ for(const p of P){
+  p.f+=.02*k;p.y+=p.s*cfg[2]*k;p.x+=Math.sin(p.f)*.35*k;
+  if(p.y>H+8||p.y<-8)Object.assign(p,yangi(cfg[2]>0?-8:H+8));
+  cx.fillStyle=p.c;cx.globalAlpha=nom.startsWith("yoz")?.35+.5*Math.abs(Math.sin(p.f*2)):.8;
+  cx.beginPath();
+  if(cfg[4]>=4)cx.ellipse(p.x,p.y,p.r,p.r*.55,p.f,0,6.3);else cx.arc(p.x,p.y,p.r,0,6.3);
+  cx.fill();
+ }
+}
+/* o'qish oynasi ochilganda zarralar o'chadi, faqat tepada fonarchalar qoladi */
+function holat(){
+ oqish=!ov.hidden&&!!ov.querySelector(".rdc");
+ document.body.classList.toggle("oqish",oqish);
+ document.body.classList.toggle("ustki",!ov.hidden&&!oqish);
+ if(oqish)cx.clearRect(0,0,W,H);
+}
+new MutationObserver(holat).observe(ov,{childList:true,attributes:true,attributeFilter:["hidden"]});
+addEventListener("resize",size);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)bezak()});
+setInterval(bezak,6e4);
+size();bezak();holat();requestAnimationFrame(chiz);
+})();
