@@ -131,7 +131,7 @@
   async function loadReaderAd() {
     if (eligible()) return;
     try {
-      const res = await fetch((SRV || 'https://api.zerion.uz') + '/api/ads');
+      const res = await fetch((SRV || window.ANIMANXWA_API || 'https://api.zerion.uz') + '/api/ads');
       if (!res.ok) return;
       const ads = await res.json(), ad = ads.find(item => item.kind === 'small');
       if (ad && $('#ax-pdf-ad')) $('#ax-pdf-ad').innerHTML = `<a class="ax-ad" href="${safe(ad.url || '#')}" target="_blank" rel="noopener"><img src="${safe(ad.src || '')}" alt=""><span><b>${safe(ad.title || 'Reklama')}</b><br>${safe(ad.text || '')}</span><small>AD</small></a>`;
