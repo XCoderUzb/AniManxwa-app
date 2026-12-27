@@ -75,7 +75,7 @@ if gs:
     print('Push (FCM) yoqildi')
 else:
     print("google-services.json yo'q: push o'chiq")
-# server manzili (api.txt) ilovaga joylanadi; server rejimida parol xeshlari APK ichidan olib tashlanadi
+# api.txt ixtiyoriy fallback; asosiy server manzili server.zerion.uz/api.js dan olinadi.
 api = open('api.txt', encoding='utf-8').read().strip() if os.path.exists('api.txt') else ''
 for f in glob.glob('android/app/src/main/assets/public/app.js'):
     a = open(f, encoding='utf-8').read().replace('__API__', api)

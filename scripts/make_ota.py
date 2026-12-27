@@ -1,4 +1,4 @@
-# OTA to'plami: app.js (server manzili joylangan) va style.css + manifest.json. GitHub Pages ga joylanadi.
+# OTA to'plami: app.js (markaziy server config'i mavjud bo'lsa ishlatadi) va style.css + manifest.json.
 import hashlib, json, os, re, shutil, time
 api = open('api.txt', encoding='utf-8').read().strip() if os.path.exists('api.txt') else ''
 src = 'www' if os.path.exists('www/app.js') else '.'
