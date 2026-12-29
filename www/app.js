@@ -329,7 +329,7 @@ act.psgo=async()=>{if(!need())return;try{await api("/api/admin/premium",{method:
 const SV=(p,z,c)=>`<svg viewBox="0 0 24 24" width="${z||22}" height="${z||22}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${c?` class="${c}"`:""}>${p}</svg>`;
 const IC={dl:SV('<path d="M12 4v11"/><path d="M7.5 11 12 15.5 16.5 11"/><path d="M5 20h14"/>'),ok:SV('<circle cx="12" cy="12" r="9"/><path d="M8 12.5 11 15.5 16 9.5"/>'),spin:SV('<circle cx="12" cy="12" r="9" stroke-dasharray="42 16"/>',22,"spin"),dn:SV('<path d="M6 9l6 6 6-6"/>',18),up:SV('<path d="M6 15l6-6 6 6"/>',18)};
 const PGN={h:12,c:5};
-const vis=l=>S.h18?l.filter(m=>!(m.age>=18)):l;act.t18=()=>{S.h18=!S.h18;save();render()};
+const vis=l=>l.filter(m=>!m.off&&!(S.h18&&m.age>=18));act.t18=()=>{S.h18=!S.h18;save();render()};
 const pgrid=l=>{l=vis(l);const n=PGN.h;return `<div class="gr">${l.slice(0,n).map(card).join("")}</div>${l.length>12?`<div class="mrow">${n<l.length?`<button class="mbtn" data-a="hmore">${IC.dn}<span>Ko'proq</span><i class="cnt">${l.length-n}</i></button>`:""}${n>12?`<button class="mbtn" data-a="hless">${IC.up}<span>Kamroq</span></button>`:""}</div>`:""}`};
 act.hmore=()=>{PGN.h+=12;render()};act.hless=()=>{PGN.h=12;render();$("#v").scrollTop=0};
 act.cmore=()=>{PGN.c+=10;const m=S.manga.find(x=>x.id==DM);$("#cl").innerHTML=crows(m,$("#cq").value)};

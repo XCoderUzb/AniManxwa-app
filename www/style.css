@@ -360,3 +360,11 @@ body.oqish #bz i{transform:scale(.8);transform-origin:top}
 .snow i{position:absolute;top:-20px;font-style:normal;color:#fff;opacity:.7;font-size:12px;animation:snow linear infinite}
 @keyframes snow{to{transform:translate(24px,460px) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.cc.on{animation:none}.snow{display:none}}
+
+/* Muz bloki: muqova qalin muz shishaga yopishtirilgandek */
+.cc{padding:11px;border-radius:22px;border:1px solid #ffffffb0;background:linear-gradient(145deg,#eafaffcc,#7cc7ee55 35%,#2b6f9e66 70%,#cdefffaa);box-shadow:inset 0 0 18px #fff9,inset 0 0 4px #fff,5px 6px 0 #6fb4da99,9px 11px 0 #2d6d9899}
+.cc img{border-radius:12px;box-shadow:0 0 0 1px #fff8,0 3px 10px #0007}
+.cc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,#ffffff8c,#fff0 22%,#fff0 60%,#ffffff38 66%,#fff0 75%),radial-gradient(circle at 0 0,#fffc,#fff0 30%),radial-gradient(circle at 100% 100%,#dff6ffcc,#fff0 32%)}
+.cc.on{border-color:#e8fbff;box-shadow:inset 0 0 22px #fffa,inset 0 0 5px #fff,6px 7px 0 #7fc6ea,11px 13px 0 #35799f,0 0 30px #8fdcff88,0 18px 34px #000b}
+.cc .crt,.cc .n{top:17px;z-index:1}.cc .crt{left:17px}.cc .n{right:17px}.cc .ctt{z-index:1}
+.car2{padding-bottom:32px}
