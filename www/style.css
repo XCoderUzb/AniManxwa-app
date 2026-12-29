@@ -348,15 +348,3 @@ body.oqish #bz b,body.oqish #bz .bant{display:none}
 body.oqish #bz .ip{border-top:1px solid #444}
 body.oqish #bz i{transform:scale(.8);transform-origin:top}
 @media (prefers-reduced-motion:reduce){#bz i{animation:none}#fx{display:none}}
-
-/* Yangi yil karuseli */
-.ny{position:relative;overflow:hidden;margin:6px -12px 4px}
-.ny .car2{margin:0;z-index:1}
-#nybg{position:absolute;inset:-20px;background:center/cover;filter:blur(12px);opacity:.35;transition:background-image .4s;-webkit-mask-image:linear-gradient(#000 60%,transparent)}
-.cc.on{animation:spin1 .8s cubic-bezier(.3,.7,.2,1);border-color:#ffd24a;box-shadow:0 0 22px #ffd24a66,0 12px 32px #000b}
-@keyframes spin1{from{transform:perspective(900px) rotateY(0) scale(.8)}to{transform:perspective(900px) rotateY(360deg) scale(1)}}
-.nyt{position:relative;z-index:1;text-align:center;padding-top:10px;font:700 16px system-ui;color:#ffd24a;text-shadow:0 0 10px #ff5a3c}
-.snow{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.snow i{position:absolute;top:-20px;font-style:normal;color:#fff;opacity:.7;font-size:12px;animation:snow linear infinite}
-@keyframes snow{to{transform:translate(24px,460px) rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.cc.on{animation:none}.snow{display:none}}
