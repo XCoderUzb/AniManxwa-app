@@ -190,12 +190,8 @@ body{flex-direction:row-reverse}
 /* karusel (mangalab uslubi) */
 .car2{--cw:min(54vw,230px);position:relative;display:flex;align-items:center;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px calc(50% - var(--cw)/2) 22px;margin:6px -12px 4px;scrollbar-width:none}
 .car2::-webkit-scrollbar{display:none}
-.cc{position:relative;flex:0 0 var(--cw);aspect-ratio:7/10;scroll-snap-align:center;border-radius:14px;overflow:hidden;transform:scale(.8);opacity:.6;transition:transform .3s,opacity .3s,box-shadow .3s;background:#1a1a1f;border:1px solid #ffffff14}
-.cc img{width:100%;height:100%;object-fit:cover;display:block}
-.cc.on{transform:scale(1);opacity:1;box-shadow:0 12px 32px #000b;border-color:#8b7bff66}
 .crt{position:absolute;left:8px;top:8px;background:#000a;padding:3px 8px;border-radius:8px;font:700 12px system-ui;color:#ffd24a}
 .ctt{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 12px;background:linear-gradient(transparent,#000e);font:700 15px/1.2 system-ui;opacity:0;transition:opacity .3s}
-.cc.on .ctt{opacity:1}.cc .n{left:auto;right:8px;top:8px;bottom:auto}
 /* boblar ro'yxati */
 .yana{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:#8a8fa5;font:600 13px system-ui;padding:12px 0}
 .yana:before,.yana:after{content:"";flex:1;height:1px;background:#262630}.yana svg{width:16px;height:16px}
@@ -353,20 +349,13 @@ body.oqish #bz i{transform:scale(.8);transform-origin:top}
 .ny{position:relative;overflow:hidden;margin:6px -12px 4px}
 .ny .car2{margin:0;z-index:1}
 #nybg{position:absolute;inset:-20px;background:center/cover;filter:blur(12px);opacity:.35;transition:background-image .4s;-webkit-mask-image:linear-gradient(#000 60%,transparent)}
-.cc.on{animation:spin1 .8s cubic-bezier(.3,.7,.2,1);border-color:#ffd24a;box-shadow:0 0 22px #ffd24a66,0 12px 32px #000b}
-@keyframes spin1{from{transform:perspective(900px) rotateY(0) scale(.8)}to{transform:perspective(900px) rotateY(360deg) scale(1)}}
 .nyt{position:relative;z-index:1;text-align:center;padding-top:10px;font:700 16px system-ui;color:#ffd24a;text-shadow:0 0 10px #ff5a3c}
 .snow{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .snow i{position:absolute;top:-20px;font-style:normal;color:#fff;opacity:.7;font-size:12px;animation:snow linear infinite}
 @keyframes snow{to{transform:translate(24px,460px) rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.cc.on{animation:none}.snow{display:none}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
 
 /* Muz bloki: muqova qalin muz shishaga yopishtirilgandek */
-.cc{padding:11px;border-radius:22px;border:1px solid #ffffffb0;background:linear-gradient(145deg,#eafaffcc,#7cc7ee55 35%,#2b6f9e66 70%,#cdefffaa);box-shadow:inset 0 0 18px #fff9,inset 0 0 4px #fff,5px 6px 0 #6fb4da99,9px 11px 0 #2d6d9899}
-.cc img{border-radius:12px;box-shadow:0 0 0 1px #fff8,0 3px 10px #0007}
-.cc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,#ffffff8c,#fff0 22%,#fff0 60%,#ffffff38 66%,#fff0 75%),radial-gradient(circle at 0 0,#fffc,#fff0 30%),radial-gradient(circle at 100% 100%,#dff6ffcc,#fff0 32%)}
-.cc.on{border-color:#e8fbff;box-shadow:inset 0 0 22px #fffa,inset 0 0 5px #fff,6px 7px 0 #7fc6ea,11px 13px 0 #35799f,0 0 30px #8fdcff88,0 18px 34px #000b}
-.cc .crt,.cc .n{top:17px;z-index:1}.cc .crt{left:17px}.cc .n{right:17px}.cc .ctt{z-index:1}
 .car2{padding-bottom:32px}
 
 /* shikoyat oynasi */
@@ -385,3 +374,56 @@ body.oqish #bz i{transform:scale(.8);transform-origin:top}
 @keyframes shp{0%{box-shadow:0 0 0 0 #e0243a66}100%{box-shadow:0 0 0 16px #e0243a00}}
 @keyframes shs{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 @keyframes shk{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* ===== 3D muz bloki karuseli ===== */
+.car2{padding-top:52px;padding-bottom:44px}
+.cc{--h:calc(var(--cw)*10/7);--d:28px;position:relative;flex:0 0 var(--cw);height:var(--h);scroll-snap-align:center;perspective:1300px;opacity:.6;transition:opacity .4s;cursor:pointer}
+.cc.on{opacity:1;z-index:2}
+.c3{position:absolute;inset:0;transform-style:preserve-3d;transform:scale(.8);transition:transform .5s}
+.cc.lf .c3{transform:rotateY(32deg) scale(.8)}
+.cc.rg .c3{transform:rotateY(-32deg) scale(.8)}
+.cc.on .c3{transform:none;animation:spin3d 3s both}
+.c3>*{position:absolute;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-style:normal}
+.cfc,.cbk{inset:0;border-radius:14px;border:1px solid #ffffffc0;overflow:hidden}
+.cfc{padding:9px;transform:translateZ(calc(var(--d)/2));background:linear-gradient(145deg,#eafaff,#7cc7ee 35%,#2b6f9e 70%,#cdefff)}
+.cfc img{width:100%;height:100%;object-fit:cover;display:block;border-radius:9px}
+.cfc::after{content:"";position:absolute;inset:-60% -80%;pointer-events:none;background:linear-gradient(115deg,#fff0 42%,#ffffff80 50%,#fff0 58%);transform:translateX(-60%)}
+.cc.on .cfc::after{animation:shine 1.1s 2.7s ease-out}
+.cbk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:64px;color:#fff;transform:rotateY(180deg) translateZ(calc(var(--d)/2));background:linear-gradient(160deg,#bfe9ff,#3b86b8 45%,#173f63)}
+.cbk b{font:800 18px system-ui;letter-spacing:1px}
+.csl,.csr{width:var(--d);top:7px;bottom:7px;left:calc(50% - var(--d)/2);background:linear-gradient(90deg,#4f9cc9,#d8f4ff 50%,#3d85b3)}
+.csl{transform:rotateY(-90deg) translateZ(calc(var(--cw)/2 - 1px))}
+.csr{transform:rotateY(90deg) translateZ(calc(var(--cw)/2 - 1px))}
+.ctp,.cbt{height:var(--d);left:7px;right:7px;top:calc(50% - var(--d)/2);background:linear-gradient(#e9faff,#6fb4da)}
+.ctp{transform:rotateX(90deg) translateZ(calc(var(--h)/2 - 1px))}
+.cbt{transform:rotateX(-90deg) translateZ(calc(var(--h)/2 - 1px));filter:brightness(.6)}
+.cc.on .cfc{box-shadow:inset 0 0 18px #fff,0 0 26px #8fdcff88}
+.cfc .crt,.cfc .n{top:15px;z-index:1}.cfc .crt{left:15px}.cfc .n{left:auto;right:15px;bottom:auto}
+.cfc .ctt{left:9px;right:9px;bottom:9px;border-radius:0 0 9px 9px;z-index:1}
+.cc.on .ctt{opacity:1}
+/* sekin ko'tarilib aylanadi, muallaq turadi, so'ng og'ir tushadi (zarba 85% da = 2.55s) */
+@keyframes spin3d{
+0%{transform:translateY(0) rotateY(0) scale(.8);animation-timing-function:ease-out}
+14%{transform:translateY(-14px) rotateY(12deg) scale(1.02);animation-timing-function:cubic-bezier(.4,0,.4,1)}
+72%{transform:translateY(-22px) rotateY(360deg) scale(1.1);animation-timing-function:ease-out}
+79%{transform:translateY(-28px) rotateY(360deg) scale(1.13);animation-timing-function:cubic-bezier(.7,0,1,.6)}
+85%{transform:translateY(9px) rotateY(360deg) scale(1.06,.93);animation-timing-function:ease-out}
+91%{transform:translateY(-6px) rotateY(360deg) scale(.99,1.02)}
+96%{transform:translateY(2px) rotateY(360deg) scale(1.01,.99)}
+100%{transform:translateY(0) rotateY(360deg) scale(1)}}
+@keyframes shine{to{transform:translateX(60%)}}
+.ice{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.ice i{position:absolute;opacity:0}
+.ice .shard{background:linear-gradient(135deg,#fff,#a9e2ff 45%,#4b9fd0);clip-path:polygon(50% 0,100% 38%,68% 100%,0 70%,18% 22%)}
+.ice .wave{width:260px;height:70px;border-radius:50%;border:3px solid #cdefff;box-shadow:0 0 24px #8fdcff,inset 0 0 18px #8fdcff}
+
+/* ===== Oddiy joylar uchun yengil effektlar ===== */
+.gr>.p,.gr>.card{animation:rise .5s ease-out backwards}
+.gr>:nth-child(3n+2){animation-delay:.08s}.gr>:nth-child(3n+3){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.94)}}
+#v h3{position:relative;padding-bottom:6px}
+#v h3::after{content:"";position:absolute;left:0;bottom:0;width:46px;height:3px;border-radius:3px;background:linear-gradient(90deg,#8fdcff,#7c5cff,#8fdcff);background-size:200% 100%;animation:flow 2.4s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+input.q:focus{box-shadow:0 0 0 2px #8fdcff88,0 0 18px #8fdcff55}
+#nav>*{transition:transform .15s}#nav>:active{transform:scale(.88)}
+@media(prefers-reduced-motion:reduce){.cc.on .c3,.cc.on .cfc::after,.gr>.p,.gr>.card,#v h3::after{animation:none}}
