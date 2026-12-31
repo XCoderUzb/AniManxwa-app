@@ -427,3 +427,8 @@ body.oqish #bz i{transform:scale(.8);transform-origin:top}
 input.q:focus{box-shadow:0 0 0 2px #8fdcff88,0 0 18px #8fdcff55}
 #nav>*{transition:transform .15s}#nav>:active{transform:scale(.88)}
 @media(prefers-reduced-motion:reduce){.cc.on .c3,.cc.on .cfc::after,.gr>.p,.gr>.card,#v h3::after{animation:none}}
+
+/* bir nechta muqova */
+.cvr{display:flex;align-items:center;gap:10px;margin:8px 0}.cvr label{flex:1;display:flex;align-items:center;gap:8px}.cvr .in{width:80px;margin:0}
+.vols{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.vols figure{margin:0;flex:0 0 84px;text-align:center;font-size:12px;cursor:pointer}.vols img{width:100%;aspect-ratio:768/1097;object-fit:cover;border-radius:8px;display:block}
+.cvbig{position:fixed;inset:0;z-index:9999;background:#000e;display:flex;align-items:center;justify-content:center;padding:20px}.cvbig img{max-width:100%;max-height:100%;border-radius:12px}
