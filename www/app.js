@@ -252,7 +252,8 @@ act.ver=async()=>{if(S.lvl<2||!need())return;let v={min:0,url:""};try{v=await ap
 ov(`<h3>Ilova versiyasi</h3><p class="mu">Hozirgi o'rnatilgan: ${VER||"-"}</p>${fl("Minimal versiya raqami (qavs ichidagi son)",`<input class="in" id="v_m" type="number" value="${v.min||""}" placeholder="Masalan: 60">`)}<p class="mu">Bundan kichik versiyali ilovalar ishlamaydi va yangilashni talab qiladi.</p>${fl("Yuklab olish havolasi",`<input class="in" id="v_u" value="${E(v.url)}" placeholder="https://t.me/...">`)}<button class="btn" data-a="vsave">Saqlash</button>`)};
 act.vsave=async()=>{if(!need())return;try{await api("/api/admin/version",{method:"POST",body:{min:+$("#v_m").value||0,url:$("#v_u").value.trim()}});toast("Saqlandi ✓");ST.pop();showOv()}catch(e){toast(e.message)}};
 act.rset=d=>{let s=$("#sh");if(!s){s=document.createElement("div");s.id="sh";document.body.appendChild(s)}s.hidden=false;
-s.innerHTML=`<div class="bd" data-a="shx"></div><div class="sp"><div class="gp"></div><h4>O'qish yo'nalishi</h4>${[["v","⬇ Tepadan pastga"],["l","➡ Chapdan o'ngga"],["r","⬅ O'ngdan chapga"]].map(x=>`<div class="pr" data-a="rdir" data-v="${x[0]}" data-id="${d.id}" data-c="${d.c}"><div class="pn"><b>${x[1]}</b></div><span class="ck">${(S.dir||"v")==x[0]?"✓":""}</span></div>`).join("")}</div>`};
+s.innerHTML=`<div class="bd" data-a="shx"></div><div class="sp"><div class="gp"></div><h4>Auto o'qish</h4><div class="pr" data-a="rauto" data-id="${d.id}" data-c="${d.c}"><div class="pn"><b>▶ Auto o'qishni yoqish</b></div></div><h4>O'qish yo'nalishi</h4>${[["v","⬇ Tepadan pastga"],["l","➡ Chapdan o'ngga"],["r","⬅ O'ngdan chapga"]].map(x=>`<div class="pr" data-a="rdir" data-v="${x[0]}" data-id="${d.id}" data-c="${d.c}"><div class="pn"><b>${x[1]}</b></div><span class="ck">${(S.dir||"v")==x[0]?"✓":""}</span></div>`).join("")}</div>`};
+act.rauto=d=>{act.shx({});if(S.dir=="l"||S.dir=="r"){S.dir="v";save();act.read({id:d.id,c:d.c,rep:1,nr:1})}axAuto.start()};
 act.rdir=d=>{S.dir=d.v;save();act.shx({});act.read({id:d.id,c:d.c,rep:1,nr:1})};
 const nhtml=n=>n.kind=="chap"?`<div class="nt">${E(n.title)}</div><div class="mu">${E(n.type)}</div><p>${E(n.type)}ni yangi bobi chiqdi</p><p class="nn">${n.num}-bob chiqdi ✓</p><button class="btn" data-a="nread" data-m="${n.mid}" data-n="${n.num}" data-t="${n.at}">⌬ O'QISH ⌬</button>`
 :`${n.image?`<img class="ni" src="${E(n.image)}" draggable="false">`:""}<div class="nt">${E(n.title)}</div><p>${E(n.body)}</p>${n.btn?`<button class="btn" data-a="nurl" data-u="${E(n.btn.u)}" data-t="${n.at}">${E(n.btn.t)}</button>`:""}`;
@@ -413,7 +414,7 @@ if(S.name=="Foydalanuvchi"&&j.user.name)S.name=j.user.name;if(!S.avatar&&j.user.
 save();closeOv();ageFilter();await sync();gsync();toast("Xush kelibsiz"+(j.user.name?", "+j.user.name:"")+" ✓");if(!S.bd)act.bdask()}catch(e){toast(e.message)}}
 act.bdask=()=>ov(`<h3>Tug'ilgan sana</h3><p class="mu">Google akkauntingiz tug'ilgan sanani bermadi. Yosh chegarasi uchun uni kiriting. Sana bir marta kiritiladi va keyin o'zgartirib bo'lmaydi.</p><input class="in" id="bdi" type="date" max="${new Date().toISOString().slice(0,10)}"><button class="btn" data-a="bdgo">Saqlash</button>`);
 act.bdgo=async()=>{const v=$("#bdi").value;if(!v)return toast("Sanani tanlang");try{const j=await api("/api/auth/bd",{method:"POST",body:{bd:v}});S.gt=j.token;S.gu=j.user;S.bd=j.user.bd||"";save();closeOv();ageFilter();await sync();toast("Saqlandi ✓")}catch(e){toast(e.message)}};
-act.gout=()=>{if(!confirm("Akkauntdan chiqilsinmi?"))return;S.gt="";S.gu=null;S.bd="";S.ageOk={};save();ageFilter();sync();render();toast("Chiqdingiz")};
+act.gout=()=>{if(!confirm("Akkauntdan chiqilsinmi?"))return;for(const k in PGC)delete PGC[k];S.gt="";S.gu=null;S.bd="";S.ageOk={};save();ageFilter();sync();render();toast("Chiqdingiz")};
 async function gme(){if(!SRV||!S.gt)return;try{const j=await api("/api/auth/me");S.gt=j.token;S.gu=j.user;S.bd=j.user.bd||"";save();ageFilter()}catch(e){if(/Sessiya|Akkaunt/.test(e.message)){S.gt="";S.gu=null;S.bd="";save();ageFilter();sync()}}}
 
 /* ---- bepul boblar, limit, davom etish, janrlar, qurilmalar o'rtasida sinxronlash ---- */
@@ -680,3 +681,36 @@ size();bezak();holat();requestAnimationFrame(chiz);
 /* Telegramdan qaytganda (yoki ilova qayta ochilganda) kirishni davom ettiradi */
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.tgl)tgPoll()});
 if(S.tgl)tgPoll();
+
+/* ---- auto o'qish ---- */
+(function(){
+const SP=[.25,.5,.75,1,1.25,1.5,1.75,2],BASE=60; /* 1X = sekundiga 60px */
+let v=1,on=false,open=false,pos=0,last=0,hold=0,raf=0;
+try{v=+localStorage.getItem("ax_as")||1}catch(e){}
+const doc=()=>document.scrollingElement||document.documentElement;
+function sc(){ /* hozir ochiq o'qish oynasi */
+const p=document.getElementById("pgs");if(p)return p.classList.contains("hz")?null:document.getElementById("o");
+const r=document.getElementById("reader");if(r)return r.style.display=="block"?doc():null;
+return document.querySelector("#rd .pg")?doc():null}
+const bar=document.createElement("div"),pill=document.createElement("button"),css="position:fixed;z-index:99999;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom,0px));background:rgba(21,21,28,.94);color:#fff;border:1px solid #444;border-radius:24px;font:600 13px sans-serif;";
+const B=(a,t,s)=>`<button data-s="${a}" style="border:0;border-radius:14px;padding:8px 10px;color:#fff;font:inherit;background:${s?"#ff3b3b":"#2b2b36"}">${t}</button>`;
+function draw(){const ok=!!sc();bar.style.display=ok&&open?"flex":"none";pill.style.display=ok&&!open&&!document.getElementById("pgs")?"block":"none";
+bar.innerHTML=B("t",on?"⏸ To'xtatish":"▶ Boshlash",1)+SP.map(x=>B(x,x+"X",x==v)).join("")+B("x","✕")}
+function stop(){on=false;cancelAnimationFrame(raf);draw()}
+function step(t){if(!on)return;const e=sc();if(!e)return stop();
+const dt=Math.min(.1,(t-last)/1000||0);last=t;
+if(hold||Math.abs(e.scrollTop-pos)>3)pos=e.scrollTop; /* qo'lda surilsa, o'sha joydan davom etadi */
+if(!hold){pos+=BASE*v*dt;e.scrollTop=pos;if(e.scrollTop+e.clientHeight>=e.scrollHeight-2)return stop()}
+raf=requestAnimationFrame(step)}
+function start(){const e=sc();if(!e)return;cancelAnimationFrame(raf);e.style.scrollBehavior="auto";on=open=true;pos=e.scrollTop;last=performance.now();draw();raf=requestAnimationFrame(step)}
+bar.style.cssText=css+"display:none;gap:5px;padding:7px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:94vw";
+pill.style.cssText=css+"display:none;padding:10px 16px";pill.textContent="⚙ Auto o'qish";
+pill.onclick=()=>{open=true;draw()};
+bar.onclick=ev=>{ev.stopPropagation();const b=ev.target.closest("[data-s]");if(!b)return;const a=b.dataset.s;
+if(a=="t")on?stop():start();else if(a=="x"){open=false;stop()}else{v=+a;try{localStorage.setItem("ax_as",v)}catch(e){}draw()}};
+addEventListener("touchstart",ev=>{if(!bar.contains(ev.target))hold=1},{passive:true});
+["touchend","touchcancel"].forEach(n=>addEventListener(n,()=>hold=0,{passive:true}));
+let was=false;setInterval(()=>{const ok=!!sc();if(!ok&&(on||open)){open=false;stop()}if(ok!=was){was=ok;draw()}},400);
+document.body.append(bar,pill);
+window.axAuto={start,open(){open=true;draw()}};
+})();
